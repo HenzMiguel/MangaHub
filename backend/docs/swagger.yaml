@@ -1,0 +1,52 @@
+basePath: /api/v1
+info:
+  contact: {}
+  description: REST API
+  title: MangaHub
+  version: "1.0"
+paths:
+  /manga:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Get the page with manga examples
+  /manga/{id}:
+    get:
+      parameters:
+      - description: Manga ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Get a specific manga
+  /manga/{name}:
+    get:
+      parameters:
+      - description: Manga Name
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses: {}
+      summary: Search for a specific manga
+  /reading:
+    get:
+      produces:
+      - application/json
+      responses: {}
+      summary: Get the mangas that the user is reading
+swagger: "2.0"
