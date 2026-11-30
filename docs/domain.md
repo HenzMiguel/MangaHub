@@ -42,10 +42,11 @@ class Job {
 
 
 Manga "1"--"1..*" Chapter
-Chapter "1"--"1..*" Page
-Manga "*" -- "1" MangaSource
-User "1" -- "*" Progress
-Progress "1" -- "1" Manga
+Chapter "0..1"--"1..*" Page
+Manga "*" -- "*" MangaSource
+User "0..1" -- "*" Progress
+Progress "1" -- "1" Chapter 
 
-Provider "1" -- "1" Job
+Provider "1" -- "*" Job
+MangaSource "1" -- "1" Provider
 ```

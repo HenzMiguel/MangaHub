@@ -4,19 +4,32 @@ info:
   description: REST API
   title: MangaHub
   version: "1.0"
+tags:
+  - name: Manga
+    description: Manga operations
 paths:
   /manga:
-    get:
+    get:  
+      tags:
+        - Manga
+      parameters:
+      - description: filter
+        in: query
+        name: type
+        required: true
+        type: string
       produces:
-      - application/json
+        - application/json
       responses:
         "200":
           description: OK
           schema:
             type: string
-      summary: Get the page with manga examples
+      summary: Get the page wth manga examples / reading list
   /manga/{id}:
     get:
+      tags:
+      - Manga
       parameters:
       - description: Manga ID
         in: path
@@ -31,8 +44,10 @@ paths:
           schema:
             type: string
       summary: Get a specific manga
-  /manga/{name}:
+  /query/{name}:
     get:
+      tags:
+      - Manga
       parameters:
       - description: Manga Name
         in: path
@@ -43,10 +58,4 @@ paths:
       - application/json
       responses: {}
       summary: Search for a specific manga
-  /reading:
-    get:
-      produces:
-      - application/json
-      responses: {}
-      summary: Get the mangas that the user is reading
 swagger: "2.0"
