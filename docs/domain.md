@@ -48,5 +48,5 @@ User "1" -- "*" Progress
 Progress "*" -- "1" Chapter 
 
 Provider "1" -- "*" Job
-MangaSource "1" -- "*" Provider
+MangaSource "*" -- "1'" Provider
 ```

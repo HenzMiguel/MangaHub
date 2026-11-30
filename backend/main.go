@@ -20,10 +20,6 @@ func main() {
 
 	})
 
-	api.Get("/reading", func(w http.ResponseWriter, r *http.Request) {
-
-	})
-
 	api.Get("/query/{name}", func(w http.ResponseWriter, r *http.Request) {})
 
 	mux.Mount("/api/v1", api)

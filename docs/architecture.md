@@ -1,6 +1,6 @@
 # Architecture
 
-MangaHub is planned as a mobile and web application for discovering and reading manga from multiple sources. It collects the top 10 of reading now from it's user and updates automatically.
+MangaHub is planned as a mobile and web application for discovering and reading manga from multiple sources. It collects the top 10 of reading now from it's user and updates automatically, every day. The workers have defined a cron job inside of them.
 
 ## System overview
 
@@ -35,7 +35,7 @@ The domain model in [domain.md](domain.md) identifies these concepts:
 
 - **Manga** has a name, author, and year, and is made up of chapters.
 - **Chapter** belongs to a manga and contains pages.
-- **Page** has a number and a file reference.
+- **Page** has a number and a cbz file reference.
 - **MangaSource** links a manga to an external source and identifier.
 - **Provider** describes a source integration by name and base URL.
 - **User** may have **Progress** records that track a page in a chapter.
@@ -47,3 +47,6 @@ This is a conceptual model only; persistence, provider interfaces, and backgroun
 
 The frontend lives in `frontend/` and is an Expo application targeting Android, iOS, and web. Screens are under `frontend/src/app/`; shared UI components, hooks, and theme values are in adjacent directories under `src/`. The current screens are still the Expo starter screens and are not yet connected to the API.
 
+## Database
+
+Turso. Because i want to try it.
