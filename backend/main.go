@@ -24,7 +24,7 @@ func main() {
 
 	})
 
-	api.Get("/manga/{name}", func(w http.ResponseWriter, r *http.Request) {})
+	api.Get("/query/{name}", func(w http.ResponseWriter, r *http.Request) {})
 
 	mux.Mount("/api/v1", api)
 	fmt.Println("http://localhost:8080/swagger/")
